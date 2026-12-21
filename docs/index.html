@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f9ff">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#151534">
   <title>Rocky Klopfenstein · Computer Science &amp; Mathematics</title>
-  <meta name="description" content="I'm Rocky, a computer science and math student at Amherst College. I build AI systems and study how to verify the code they write. Explore my thesis, research and projects.">
+  <meta name="description" content="I study computer science and math at Amherst College. Explore my work in backend engineering, applied AI, and automated reasoning.">
   <meta property="og:title" content="Rocky Klopfenstein">
-  <meta property="og:description" content="Automated reasoning, software engineering, and a little game on the Amherst campus.">
+  <meta property="og:description" content="Backend engineering, applied AI, research, and a little game on the Amherst campus.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rklop.github.io/assets/rocky.jpg">
   <link rel="canonical" href="https://rklop.github.io/">
@@ -17,7 +17,10 @@
   <link rel="preload" href="assets/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try {
-      if (localStorage.getItem('campus-theme') === 'night') document.documentElement.dataset.theme = 'night';
+      if (localStorage.getItem('campus-theme') === 'day') {
+        document.documentElement.dataset.theme = 'day';
+        document.querySelector('meta[name="theme-color"]').content = '#f6f9ff';
+      }
     } catch {}
   </script>
   <link rel="stylesheet" href="style.css">
@@ -29,6 +32,9 @@
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M5 19 19 5M5.5 5H19v13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 4h20M4 4v12h16V4M12 16v3m-4 2 4-2 4 2M8 8h8m-8 4h2m4 0h2"/>
     </symbol>
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2" y="4.5" width="20" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -67,7 +73,7 @@
         </nav>
         <div class="actions">
           <a class="resume" href="assets/Rocky-Klopfenstein-Resume.pdf">Résumé<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button class="theme" aria-label="Switch to night" title="Switch to night" hidden>
+          <button class="theme" aria-label="Switch to day" title="Switch to day" hidden>
             <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h5v2h-2v2h-1v5h2v2h2v1h5v-1h2v4h-2v2h-2v2h-3v1H9v-1H6v-2H4v-3H2V9h2V6h2V4h3zm0 4H7v2H6v2H5v5h1v2h2v2h7v-1h2v-1h-3v-1h-3v-2H9v-2H8V8h1z" fill-rule="evenodd"/><path d="M18 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg>
             <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11 0h2v4h-2zM11 20h2v4h-2zM0 11h4v2H0zm20 0h4v2h-4zM3 3h3v3H3zm15 0h3v3h-3zM3 18h3v3H3zm15 0h3v3h-3zM9 6h6v2h2v2h1v5h-2v2h-2v1H9v-2H7v-2H6V9h2V8h1z"/></svg>
           </button>
@@ -84,7 +90,7 @@
           <svg class="spark little" aria-hidden="true"><use href="#spark"/></svg>
           <svg class="spark side" aria-hidden="true"><use href="#spark"/></svg>
         </div>
-        <p>I study computer science and math at <a href="https://www.amherst.edu/">Amherst College</a>&nbsp;(’27). I build tools to catch bugs in AI-generated code that passes all its tests.</p>
+        <p>I study computer science and math at <a href="https://www.amherst.edu/">Amherst College</a>&nbsp;(’27). I build backend systems and AI tools, and I like working directly with the people who use them.</p>
         <div class="contacts">
           <a href="mailto:rklopfenstein27@amherst.edu"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
           <a href="https://github.com/rklop"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -121,8 +127,8 @@
       <article class="entry">
         <div class="label">Senior thesis <small>In progress</small></div>
         <div>
-          <h3><a href="https://github.com/rklop/thesis-amherst">Evaluating software engineering agents<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-          <p>Two patches pass the same tests. Do they behave the same way? Across 100 software issues, I generated tests to tell competing patches apart, then used those tests to check the next round of fixes.</p>
+          <h3>Evaluating software engineering agents</h3>
+          <p>Two patches pass the same tests. Do they behave the same way? For my senior thesis, I’m exploring how to generate new tests that reveal differences between fixes proposed by AI coding agents.</p>
         </div>
       </article>
       <article class="entry">
@@ -130,6 +136,7 @@
         <div>
           <h3><a href="https://arxiv.org/abs/2605.14972">Viverra: Text-to-Code with Guarantees<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
           <p>We ask a model to write C code and make claims about what it does. We then use bounded model checking to show readers which claims we could verify.</p>
+          <a class="poster-link" href="assets/posters/viverra.pdf" type="application/pdf" aria-label="View poster PDF for Viverra"><svg aria-hidden="true"><use href="#poster"/></svg>View poster <span>PDF</span></a>
         </div>
       </article>
       <article class="entry">
@@ -137,6 +144,7 @@
         <div>
           <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/70e692da44c19710386648694e2b899b-Abstract-Conference.html">SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
           <p>Two SQL queries can return identical results by coincidence. We search for a database that makes their answers differ, exposing mistakes a single test database can miss.</p>
+          <a class="poster-link" href="assets/posters/spotit.pdf" type="application/pdf" aria-label="View poster PDF for SpotIt"><svg aria-hidden="true"><use href="#poster"/></svg>View poster <span>PDF</span></a>
         </div>
       </article>
       <article class="entry">

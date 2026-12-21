@@ -79,10 +79,10 @@
   const mode = () => document.documentElement.dataset.theme === 'night';
   function layout() {
     const bounds = field.getBoundingClientRect();
-    if (bounds.width <= 0) return;
+    if (bounds.width < 1 || bounds.height < 1) return;
     // Reserve at least 90 rows so the flag and clouds clear the canvas edge.
     const unit = Math.min(3, bounds.height / 90);
-    const nextWidth = Math.round(bounds.width / unit);
+    const nextWidth = Math.max(1, Math.round(bounds.width / unit));
     if (state === 'running' && nextWidth !== width) transition('paused');
     width = canvas.width = nextWidth;
     height = canvas.height = Math.round(bounds.height / unit);
@@ -98,6 +98,7 @@
     if (start) pen.drawImage(layer,width + start,0);
   }
   function paint(seconds) {
+    if (!scenery) return;
     pen.clearRect(0,0,width,height);
     const travel = reduced.matches ? 0 : scroll;
     tile(scenery.distance,travel * .085);
