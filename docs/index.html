@@ -24,6 +24,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="style.css">
+  <script src="seasons.js" defer></script>
   <script src="campus.js" defer></script>
   <script src="game.js" defer></script>
   <script src="site.js" defer></script>
@@ -73,6 +74,22 @@
         </nav>
         <div class="actions">
           <a class="resume" href="assets/Rocky-Klopfenstein-Resume.pdf">Résumé<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="calendar" hidden>
+            <button id="calendar-toggle" aria-label="Campus themes" aria-expanded="false" aria-controls="calendar-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges">
+                <path d="M5 1h3v3h8V1h3v3h2v2h2v15h-2v2H3v-2H1V6h2V4h2ZM3 10v11h18V10Z" fill-rule="evenodd"/>
+                <path d="M6 12h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2zM6 17h2v2H6zm5 0h2v2h-2z"/>
+                <path d="M15 16h4v4h-4z" fill="var(--violet)"/>
+              </svg>
+              <span>Themes</span>
+            </button>
+            <fieldset id="calendar-panel" hidden>
+              <legend class="visually-hidden">Campus theme</legend>
+              <label><input type="radio" name="scene" value="auto">Automatic <small id="current-month"></small></label>
+              <label><input type="radio" name="scene" value="classic">Classic <small>Original campus</small></label>
+              <div class="months"></div>
+            </fieldset>
+          </div>
           <button class="theme" aria-label="Switch to day" title="Switch to day" hidden>
             <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h5v2h-2v2h-1v5h2v2h2v1h5v-1h2v4h-2v2h-2v2h-3v1H9v-1H6v-2H4v-3H2V9h2V6h2V4h3zm0 4H7v2H6v2H5v5h1v2h2v2h7v-1h2v-1h-3v-1h-3v-2H9v-2H8V8h1z" fill-rule="evenodd"/><path d="M18 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg>
             <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11 0h2v4h-2zM11 20h2v4h-2zM0 11h4v2H0zm20 0h4v2h-4zM3 3h3v3H3zm15 0h3v3h-3zM3 18h3v3H3zm15 0h3v3h-3zM9 6h6v2h2v2h1v5h-2v2h-2v1H9v-2H7v-2H6V9h2V8h1z"/></svg>

@@ -9,6 +9,7 @@
   const pause = get('pause'), exit = get('exit');
   const status = get('updates');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let scene = campusCalendar.scene;
   let best = 0;
   try {
     const saved = Number(localStorage.getItem('mammoth-best'));
@@ -54,10 +55,21 @@
     ' #ssttt#ssssstt#www######',
     '  ############# ###'
   ];
-  // Amherst's black squirrels get a silver edge against the trees at night.
-  const fur = {
-    '#':'#090911', b:'#1b1a22', h:'#474650', g:'#757481', w:'#fff8de'
-  };
+  // The first glider is Amherst black. Other coats are gray, brown, red and white.
+  const coats = [
+    {'#':'#090911', b:'#1b1a22', h:'#474650', g:'#757481', w:'#fff8de'},
+    {'#':'#282433', b:'#777580', h:'#adabb1', g:'#e5dfd8', w:'#fff8de'},
+    {'#':'#291824', b:'#794126', h:'#ae7343', g:'#dfb588', w:'#fff8de'},
+    {'#':'#381b23', b:'#bd4721', h:'#f48538', g:'#ffce89', w:'#fff8de'},
+    {'#':'#33283d', b:'#f7f2e7', h:'#ffffff', g:'#c5c7dd', w:'#ffe9b4'}
+  ];
+  let coat = -1;
+  function nextCoat() {
+    if (coat === -1) coat = 0;
+    else if (coat !== 4 && Math.random() < .07) coat = 4;
+    else coat = (coat + 1 + Math.floor(Math.random() * 3)) % 4;
+    return coat;
+  }
   const squirrel = [
     '                      ++++++',
     '                    ++hhhhhb++',
@@ -76,8 +88,8 @@
     ' #bbb## +++ggg++',
     '  +++      +++'
   ];
-  function glider(x, seconds) {
-    const edge = mode() ? '#d5d3f2' : fur['#'];
+  function glider(x, seconds, fur) {
+    const edge = mode() && fur !== coats[4] ? '#d5d3f2' : fur['#'];
     const wave = reduced.matches ? 0 : Math.sin(seconds * 6);
     const y = scenery.ground - 13 - squirrel.length + Math.round(wave);
     for (let row = 0; row < squirrel.length; row++) {
@@ -90,16 +102,96 @@
       }
     }
   }
+  function rect(x,y,w,h,ink) {
+    pen.fillStyle = ink;
+    pen.fillRect(x,y,w,h);
+  }
+  function skates(x,base,phase) {
+    const outline = colors['#'];
+    for (const front of [false,true]) {
+      // Transfer weight to the planted skate while the other leg pushes off.
+      const push = Math.max(0,front ? phase : -phase);
+      const left = x + (front ? 11 : 1) - Math.round(push * 2);
+      const y = base - Math.round(push * 2);
+      if (!ducking) {
+        rect(left,y - 6,6,4,outline);
+        rect(left + 1,y - 6,4,3,'#fbf5e8');
+        rect(left + 1,y - 5,3,1,'#da354e');
+        rect(left,y - 4,8,2,outline);
+        rect(left + 1,y - 4,6,1,'#fffaf4');
+      }
+      rect(left + 1,y - 2,1,2,outline);
+      rect(left + 5,y - 2,1,2,outline);
+      rect(left - 1,y - 1,9,2,outline);
+      rect(left,y - 1,8,1,'#dcfaff');
+      rect(left + 8,y - 2,1,2,outline);
+      rect(left + 8,y - 2,1,1,'#efffff');
+    }
+  }
+  function winterGear(x,y,seconds) {
+    const red = scene.id === 'holiday' ? '#ee3043' : scene.id === 'valentine' ? '#ef5286' : '#3388dc';
+    const shadow = scene.id === 'frost' ? '#244686' : '#a51b46';
+    const flutter = reduced.matches ? 0 : Math.round(Math.sin(seconds * 9));
+    const scarf = y + (ducking ? 6 : 10);
+    for (let i = 0; i < 11; i++) {
+      const dy = i < 6 ? Math.floor(i / 3) : 2 + flutter;
+      rect(x - i,scarf - dy,1,4,colors['#']);
+      rect(x - i,scarf - dy + 1,1,2,i % 5 === 3 ? colors.w : red);
+    }
+    rect(x - 1,scarf,5,4,shadow);
+    rect(x - 1,scarf,5,2,red);
+    if (ducking) {
+      // Fold the hat back along the ears, staying inside the low silhouette.
+      rect(x + 4,y,14,1,colors['#']);
+      rect(x + 5,y + 1,14,1,red);
+      rect(x + 8,y + 2,12,1,shadow);
+      rect(x + 9,y + 2,11,1,colors.w);
+      rect(x + 3,y + 1,3,2,colors.w);
+      return;
+    }
+    if (scene.id === 'holiday') {
+      for (let j = 0; j < 6; j++) {
+        rect(x + 4 + j,y - 5 + j,8 + j,1,colors['#']);
+        rect(x + 5 + j,y - 5 + j,6 + j,1,red);
+        rect(x + 5 + j,y - 5 + j,2,1,shadow);
+      }
+      rect(x + 3,y - 4,5,3,red);
+      rect(x + 2,y - 2 + flutter,4,3,colors.w);
+      rect(x + 3,y - 3 + flutter,2,5,colors.w);
+    } else {
+      rect(x + 8,y - 3,10,4,shadow);
+      rect(x + 9,y - 5,8,5,red);
+      rect(x + 11,y - 8,4,4,colors.w);
+    }
+    rect(x + 6,y - 1,15,4,colors['#']);
+    rect(x + 7,y - 1,13,3,colors.w);
+    rect(x + 7,y + 1,13,1,'#c6ddfd');
+  }
   function actor(x, y, seconds, running) {
     const sprite = ducking ? crouch : mammoth;
-    const bob = !reduced.matches && !running && !ducking && seconds % 2.6 > 1.9 ? -1 : 0;
+    const bob = !reduced.matches && state === 'idle' && seconds % 2.6 > 1.9 ? -1 : 0;
     const blink = !reduced.matches && seconds % 4.5 > 4.32;
-    const step = running && altitude === 0 ? Math.round(Math.sin(seconds * 20)) : 0;
+    const step = !scene.ice && running && altitude === 0 ? Math.round(Math.sin(seconds * 20)) : 0;
+    const glide = scene.ice && !reduced.matches && !ducking && !altitude;
+    const phase = glide && running ? Math.sin(seconds * 6.2) : 0;
+    const base = Math.round(y);
+    if (glide && state === 'idle') x += Math.round(2 * Math.sin(seconds * 1.7));
     x = Math.round(x - 12);
-    y = Math.round(y - sprite.length);
-    pen.fillStyle = '#1c223950';
-    pen.fillRect(x,scenery.ground - 1,23,2);
+    y = base - sprite.length - (scene.ice && !ducking ? 3 : 0);
+    rect(x,scenery.ground - 1,23,2,'#1c223950');
+    if (scene.ice) {
+      rect(x - 1,scenery.ground + 2,20,1,'#6d60ae70');
+      rect(x + 3,scenery.ground + 4,12,1,'#6665a556');
+      if (running && !altitude && !reduced.matches) {
+        for (let i = 0; i < 6; i++) {
+          const progress = (seconds * 2.6 + i / 6) % 1;
+          const rise = Math.round(Math.sin(progress * Math.PI) * (i % 3 + 1));
+          rect(x - 2 - Math.round(progress * 14),base - rise,i % 2 + 1,1,'#f3feff');
+        }
+      }
+    }
     for (let row = 0; row < sprite.length; row++) {
+      if (scene.ice && row > (ducking ? 9 : 16)) break;
       for (let col = 0; col < sprite[row].length; col++) {
         let pixel = sprite[row][col];
         if (pixel === ' ') continue;
@@ -109,6 +201,16 @@
         pen.fillStyle = colors[pixel];
         pen.fillRect(x + col + stride, y + row + lift, 1, 1);
       }
+    }
+    if (scene.ice) {
+      skates(x,base,phase);
+      winterGear(x,y + bob,seconds);
+    } else if (!ducking && scene.id === 'graduation') {
+      pen.drawImage(campusIcons.cap,x + 4,y - 8 + bob,18,13);
+    } else if (!ducking && scene.id === 'festival') {
+      rect(x + 11,y + 6,11,1,colors['#']);
+      rect(x + 15,y + 6,6,4,'#17152b');
+      rect(x + 16,y + 6,2,1,'#9deaff');
     }
   }
   function books(x, stack) {
@@ -155,13 +257,56 @@
     }
     field.style.setProperty('--actor', (hero / width * 100) + '%');
     field.style.setProperty('--unit', (bounds.height / height) + 'px');
-    scenery = drawCampus(width, height, mode());
+    pen.imageSmoothingEnabled = false;
+    field.dataset.surface = scene.ice ? 'ice' : 'grass';
+    field.dataset.scene = scene.id;
+    field.parentElement.style.setProperty('--horizon', (mode() ? scene.night : scene.day) || '');
+    scenery = drawCampus(width, height, mode(), scene, hero);
     paint(performance.now() / 1000);
   }
   function tile(layer,distance) {
     const start = -Math.round(distance % width);
     pen.drawImage(layer,start,0);
     if (start) pen.drawImage(layer,width + start,0);
+  }
+  // Seed positions from the particle index so pausing never reshuffles the sky.
+  function weather(seconds, travel) {
+    const kind = scene.weather;
+    if (!kind) return;
+    const time = reduced.matches ? 0 : seconds;
+    const night = mode();
+    const amount = kind === 'snow' ? width / 4 : width / 12;
+    for (let i = 0; i < amount; i++) {
+      const wobble = Math.sin(time * 1.5 + i * 3.51);
+      const speed = 6 + i % 9;
+      const left = i * 119.417 + 4 * wobble - travel * .31;
+      const x = Math.round((left % width + width) % width);
+      const y = Math.round((i * 47.33 + time * speed) % (scenery.ground - 4));
+      if (kind === 'fireflies') {
+        const py = Math.round(scenery.ground - 14 - (i * 61 % 26) + wobble * 5);
+        if (night) {
+          rect(x - 1,py - 1,3,3,'#dfeb7644');
+          rect(x,py,1,1,wobble > -.4 ? '#ffff95' : '#cbc47b');
+        } else if (i % 3 === 0) {
+          rect(x - 2,py,2,2,'#f89f29');
+          rect(x + 1,py,2,2,'#f89f29');
+          rect(x,py + 1,1,2,'#4a293c');
+        }
+      } else if (kind === 'snow') {
+        if (i % 17 === 0) {
+          rect(x - 1,y,3,1,'#ffffffdd');
+          rect(x,y - 1,1,3,'#ffffffdd');
+        } else {
+          rect(x,y,1,1,i % 3 ? '#ffffffd9' : '#cedfffad');
+        }
+      } else {
+        const color = kind === 'petals' ? (i % 2 ? '#ffb6cf' : '#fff5fb')
+          : kind === 'leaves' ? (i % 2 ? '#ffa240' : '#db4c27')
+          : (i % 2 ? '#ffd65c' : '#bb8dff');
+        rect(x,y,2,1,color);
+        rect(x + Math.round(wobble),y + 1,1,1,color);
+      }
+    }
   }
   function paint(seconds) {
     if (!scenery) return;
@@ -170,11 +315,20 @@
     tile(scenery.distance,travel * .085);
     tile(scenery.campus,travel * .23);
     tile(scenery.meadow,travel);
+    // Only the obstacles in the active lane should read as jump targets.
+    if (scenery.decorations && (state === 'idle' || state === 'ready')) {
+      pen.drawImage(scenery.decorations,0,0);
+    }
+    weather(seconds,travel);
     for (const obstacle of obstacles) {
       const x = Math.round(hero + obstacle.x);
       if (x < -32 || x >= width) continue;
-      if (obstacle.flying) glider(x, seconds);
-      else books(x,obstacle.size);
+      if (obstacle.flying) glider(x, seconds, coats[obstacle.coat]);
+      else if (scene.item === 'books') books(x,obstacle.size);
+      else {
+        const h = obstacle.size * 5;
+        pen.drawImage(campusIcons[scene.item],x,scenery.ground - h,14,h);
+      }
     }
     actor(hero,scenery.ground - altitude,seconds,state === 'running');
     if (glint > 0 && !reduced.matches) {
@@ -195,6 +349,7 @@
   }
   function resetRun() {
     obstacles.length = 0;
+    coat = -1;
     spawned = streak = difficulty = 0;
     score = scroll = altitude = vertical = jumpBuffer = glint = duckTime = 0;
     ducking = false;
@@ -220,10 +375,10 @@
     updateScore();
     if (!panel.hidden) {
       const guide = matchMedia('(pointer: coarse)').matches
-        ? 'Tap to jump over books.\nTap Duck to slide under flying squirrels.'
-        : 'Click or press Space to jump over books.\nHold ↓ to duck under flying squirrels.';
+        ? 'Tap to jump over ' + scene.item + '.\nTap Duck to slide under flying squirrels.'
+        : 'Space to jump over ' + scene.item + '.\nHold ↓ to duck under flying squirrels.';
       const message = {
-        ready: ['Mammoth Dash', guide, 'Start run'],
+        ready: [scene.title, guide, 'Start run'],
         paused: ['Paused', guide, 'Resume'],
         lost: [collision, (record ? 'New best! ' : '') + score + (score === 1 ? ' obstacle cleared.' : ' obstacles cleared.'), 'Try again']
       }[next];
@@ -242,7 +397,7 @@
 
   function extendCourse(speed) {
     // Keep just the visible stretch and one obstacle past the right edge.
-    // Start with two books and a squirrel. Limit repeated hazards after that.
+    // Start with two jumps and a squirrel. Limit repeated hazards after that.
     let last = obstacles[obstacles.length - 1];
     while (!last || last.x < width - hero) {
       let flying = spawned === 2;
@@ -254,7 +409,7 @@
       const interval = 1.44 - .44 * difficulty + Math.random() * .38;
       const x = last ? last.x + speed * interval : speed * 1.85;
       const size = !flying && spawned > 2 && Math.random() < .55 ? 3 : 2;
-      last = {x, flying, size, cleared:false};
+      last = {x, flying, size, coat:flying ? nextCoat() : null, cleared:false};
       obstacles.push(last);
       spawned++;
     }
@@ -293,7 +448,7 @@
         updateScore();
         status.textContent = 'Score ' + score;
       } else if (item.x < 6 && (item.flying ? !ducking : altitude < item.size * 5 - 1)) {
-        transition('lost', true, item.flying ? 'Flying squirrel!' : 'Hit the books!');
+        transition('lost', true, item.flying ? 'Flying squirrel!' : 'Hit the ' + scene.item + '!');
         return;
       }
     }
@@ -320,7 +475,7 @@
       previous = performance.now();
       frame = requestAnimationFrame(animate);
     } else if (!reduced.matches && state === 'idle') {
-      idleTimer = setInterval(() => paint(performance.now() / 1000),150);
+      idleTimer = setInterval(() => paint(performance.now() / 1000),scene.weather ? 80 : 150);
     }
   }
   play.addEventListener('click', () => {
@@ -392,6 +547,14 @@
     if (event.relatedTarget && !field.contains(event.relatedTarget) && state === 'running') suspend();
   });
   document.addEventListener('campus-theme',layout);
+  document.addEventListener('campus-season', () => {
+    if (scene === campusCalendar.scene) return;
+    scene = campusCalendar.scene;
+    layout();
+    if (state === 'running') transition('paused', field.contains(document.activeElement));
+    else if (state === 'ready' || state === 'paused') transition(state, false);
+    else schedule();
+  });
   reduced.addEventListener('change', () => { schedule(); paint(0); });
   field.hidden = false;
   layout();

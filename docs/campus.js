@@ -1,8 +1,11 @@
 // Draw once per size and theme. Only the game moves these layers.
-function drawCampus(width, height, night) {
-  const ground = height - 10;
+function drawCampus(width, height, night, scene, hero) {
+  const {id, ice} = scene;
+  const holiday = id === 'holiday';
+  const autumn = id === 'harvest' || id === 'halloween';
+  const ground = height - (ice ? 12 : 10);
   const compact = width < 320;
-  let pen, seed = 1729;
+  let pen, decorations, seed = 1729;
   const random = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -13,6 +16,7 @@ function drawCampus(width, height, night) {
     sheet.width = width;
     sheet.height = height;
     pen = sheet.getContext('2d');
+    pen.imageSmoothingEnabled = false;
     return sheet;
   }
   function box(x, y, w, h, color) {
@@ -30,6 +34,19 @@ function drawCampus(width, height, night) {
     for (let i = 0; i <= length; i++) {
       box(x0 + (x1 - x0) * i / length, y0 + (y1 - y0) * i / length, thickness, thickness, color);
     }
+  }
+  function ornament(name,x,base,size) {
+    const h = Math.round(size * 12 / 14);
+    pen.drawImage(campusIcons[name],Math.round(x - size / 2),base - h,size,h);
+  }
+  const snow = night ? '#e0edff' : '#ffffff';
+  const snowShade = night ? '#819bd1' : '#b4cfeb';
+  const bulbs = ['#ff6b75','#ffe686','#6fe6cb','#ffb0ca','#b5cdff'];
+  function light(x,y,i) {
+    const ink = bulbs[i % bulbs.length];
+    if (night) box(x - 1,y - 1,4,4,ink + '30');
+    box(x,y,2,2,ink);
+    box(x,y,1,1,'#fffad6');
   }
 
   const distance = layer();
@@ -66,7 +83,42 @@ function drawCampus(width, height, night) {
   cloud(width * .53,ground - 65,5);
   cloud(width * .925,ground - 57,12);
 
-  const peaks = night
+  if (id === 'halloween') {
+    const moonX = Math.round(width * .47);
+    oval(moonX,ground - 60,13,13,'#ffaf53');
+    oval(moonX - 1,ground - 61,12,12,'#ffe5a0');
+    for (const dx of [-16,3,12]) {
+      const x = moonX + dx, y = ground - 60 + dx % 7;
+      for (const side of [-1,1]) {
+        line(x,y,x + 3 * side,y - 2,'#201831',2);
+        line(x + 3 * side,y - 2,x + 5 * side,y - 1,'#201831');
+      }
+    }
+  }
+  if (id === 'festival') {
+    for (const [pos,dy,r,color] of [[.45,58,15,'#ff9477'],[.56,66,8,'#ffd55f'],[.83,52,12,'#d6baff']]) {
+      const cx = Math.round(width * pos);
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        for (const s of [.4,.7,1]) {
+          const dx = Math.cos(a) * r * s, rise = Math.sin(a) * r * s;
+          box(cx + dx,ground - dy + rise + s * s * 3,2,2,s === .4 ? '#fff6b6' : color);
+        }
+      }
+    }
+  }
+  if (id === 'clover') {
+    const colors = ['#ff8994','#ffb858','#fff18c','#66dc93','#73beff','#ae93f4'];
+    for (let i = 0; i < colors.length; i++) {
+      const r = 45 - i * 2;
+      for (let x = -r; x <= r; x++) {
+        box(width * .44 + x,ground - 17 - Math.sqrt(r * r - x * x),1,3,colors[i] + (night ? '83' : 'b8'));
+      }
+    }
+  }
+  const peaks = ice
+    ? (night ? ['#697fb4','#556ba7','#425988','#324973'] : ['#d8eafa','#b7d0e9','#9fbfe4','#7096bc'])
+    : night
     ? ['#655e98','#57568a','#414976','#363e67']
     : ['#becaef','#a0b8e3','#82acda','#6b9fbc'];
   // The ridge line closes at the seam so it can scroll continuously.
@@ -120,6 +172,14 @@ function drawCampus(width, height, night) {
     for (let i = 0; i < 6; i++) box(x - 1 + i,top - i - 1,w + 2 - i * 2,1,tile);
     box(x - 1,top - 1,w + 2,1,wall);
     box(x + 5,top - 6,w - 10,1,stone);
+    if (ice) {
+      box(x + 4,top - 7,w - 8,2,snow);
+      box(x - 1,top - 2,w + 2,1,snow);
+      box(x + 2,top - 10,4,1,snow);
+    }
+    if (holiday) {
+      for (let i = 0; i < w - 1; i += 4) light(x + i,top - 1,i / 4);
+    }
     for (let i = 0; i < floors; i++) {
       for (let j = 2; j < w - 1; j += 5) {
         const wy = top + 2 + i * 6;
@@ -192,6 +252,32 @@ function drawCampus(width, height, night) {
       box(cx + dx - 1,t + 20,5,2,trim);
     }
     for (let i = 0; i < 3; i++) box(cx - 18 - i,y - 2 + i,38 + i * 2,1,i % 2 ? stone : wall);
+    if (ice) {
+      line(cx - 18,t - 1,cx,t - 10,snow,2);
+      line(cx,t - 10,cx + 18,t - 1,snow,2);
+      box(cx - 6,c - 12,14,1,snow);
+      box(cx - 8,c - 3,18,1,snow);
+      box(cx - 1,c - 16,4,1,snow);
+    }
+    if (holiday) {
+      for (let j = -4; j <= 4; j++) light(cx + j * 4,t + 2,4 + j);
+      oval(cx,t - 2,4,4,'#0c4c40');
+      oval(cx,t - 3,3,3,'#198354');
+      oval(cx,t - 3,1,1,trim);
+      box(cx - 2,t,5,2,'#ed3d45');
+      box(cx,t,1,1,'#ffe178');
+    }
+    if (id === 'graduation' || id === 'festival') {
+      const inks = id === 'graduation' ? ['#9356e8','#ffce52','#ede3ff'] : ['#ed445b','#fff3e2','#4b91ee'];
+      for (const sign of [-1,1]) {
+        for (let i = 0; i < 50; i++) {
+          const x = cx + sign * (9 + i);
+          const ly = t - 11 + Math.round(Math.sin(i * Math.PI / 50) * 7);
+          box(x,ly,1,1,stone);
+          if (i % 6 < 4) box(x,ly + 1,1,5 - i % 6,inks[Math.floor(i / 6) % 3]);
+        }
+      }
+    }
   }
   const center = Math.round(width * (compact ? .725 : .693));
   hall(center - 62,treeLine + 3,39,3);
@@ -207,6 +293,25 @@ function drawCampus(width, height, night) {
     ['#264968','#32676b','#488a65','#72b958','#a4d65b'],
     ['#254056','#2f6160','#39875e','#60ad54','#9aca4d']
   ];
+  if (id === 'blossom') {
+    greens[0] = night ? ['#452f62','#6a4276','#a15b97','#cf86bc','#f2b6e0']
+      : ['#984c77','#cd75a0','#ec96b8','#ffbed8','#fff2eb'];
+    greens[1] = night ? ['#49314e','#724570','#c06390','#df82ab','#ffbed0']
+      : ['#954b68','#cd678c','#f3889c','#ffaac2','#ffd5d7'];
+  } else if (autumn) {
+    greens[0] = night ? ['#452338','#6d3049','#ab4d39','#e58035','#ffba4e']
+      : ['#853939','#b84b35','#dc6626','#fc9631','#ffc14d'];
+    greens[1] = night ? ['#381d40','#67233e','#993044','#c44732','#e56b36']
+      : ['#772839','#983238','#ca3f26','#e95827','#ff8434'];
+    greens[2] = night ? ['#30203e','#472438','#6b3645','#895045','#a45536']
+      : ['#71343f','#a75138','#ca7032','#e78f37','#fbb13c'];
+  } else if (id === 'clover' || id === 'berry') {
+    greens[0] = night ? ['#123040','#124949','#1b6555','#398c68','#5ba878']
+      : ['#1a5652','#147454','#1e9f58','#5bbc56','#92db6f'];
+  } else if (id === 'sunflower' || id === 'orchard') {
+    greens[1] = night ? ['#242540','#323855','#55604b','#7c7947','#ac984b']
+      : ['#3f593e','#587341','#88923e','#b0b53e','#e9ce51'];
+  }
 
   // Build uneven tufts with highlights on their upper-left faces.
   function leaves(x,y,r,colors) {
@@ -233,7 +338,46 @@ function drawCampus(width, height, night) {
       if (dx * dx + dy * dy < r * r) box(x + dx,y + dy,between(1,2),1,colors[dy < 0 ? 4 : 2]);
     }
   }
+  function fir(x,y,scale) {
+    const h = Math.round(scale * 1.35);
+    const top = y - h;
+    const [shade,green,tip] = night ? ['#122542','#184454','#216162'] : ['#1c4958','#23655e','#368071'];
+    box(x - 2,y - 8,5,9,'#49324b');
+    for (let tier = 3; tier >= 0; tier--) {
+      const start = top + Math.floor(h * tier * .18);
+      const length = Math.floor(h * (.29 + .035 * tier));
+      for (let j = 0; j < length; j++) {
+        const half = Math.floor((j + 1) * (.58 + .12 * tier));
+        const py = start + j;
+        box(x - half,py,half * 2 + 1,2,shade);
+        box(x - half,py,half + 2,1,green);
+        if (j % 3 !== 0) box(x - half,py,Math.ceil(half / 2),1,tip);
+        if (j > length - (scale < 24 ? 3 : 5)) {
+          for (let k = -half; k <= half; k++) {
+            const dip = Math.round(Math.sin(k * .73 + tier) * 1.2);
+            box(x + k,py + dip,1,2,j >= length - 2 ? snowShade : snow);
+          }
+        }
+      }
+      if (holiday && scale > 18) {
+        const radius = Math.max(2,Math.floor(length * (.32 + tier * .092)));
+        for (let k = -radius; k <= radius; k += 4) {
+          light(x + k,start + length - 7 + Math.round(Math.cos(k / radius * 2) * 1.5),tier + k + radius);
+        }
+      }
+    }
+    if (holiday && scale >= 25) {
+      for (const [row, span] of [1,1,3,9,7,5,5,7].entries()) {
+        box(x - Math.floor(span / 2),top - 7 + row,span,1,row < 5 ? '#ffe882' : '#ffb731');
+      }
+      box(x - 1,top - 4,3,2,'#fffce3');
+      box(x - 1,top,3,1,green);
+    } else {
+      box(x - 1,top,3,3,snow);
+    }
+  }
   function tree(x,y,scale,palette = 0) {
+    if (ice) return fir(x,y,scale);
     const colors = greens[palette];
     const bark = night ? '#201c3a' : '#624057';
     const light = night ? '#3d3550' : '#945c50';
@@ -249,9 +393,19 @@ function drawCampus(width, height, night) {
     for (const [a,b,s] of [[0,1.5,1],[-.95,1.25,.8],[.93,1.15,.86],[.82,.35,.77],[-.53,.28,.96],[.06,-.33,.83]]) {
       leaves(Math.round(x + a * r), Math.round(top + b * r), Math.round(r * s), colors);
     }
+    if (id === 'orchard') {
+      for (const [a,b] of [[-.8,.4],[.2,-.6],[.5,1.2],[-.6,1.7],[1.25,.2]]) {
+        const xx = x + Math.round(r * a), yy = top + Math.round(r * b);
+        box(xx,yy,3,3,'#ed3542');
+        box(xx,yy,1,1,'#ffcede');
+        box(xx + 1,yy - 1,2,1,'#82bb3a');
+      }
+    }
   }
 
-  const grass = night ? ['#223256','#33456a','#475e7d','#587795','#7491a1']
+  const grass = ice ? [stone,shadow,snowShade,snow,trim] : autumn
+    ? (night ? ['#4e293a','#66364b','#935045','#ba6341','#f7a657'] : ['#875438','#ac6d38','#cd8434','#eea743','#ffd467'])
+    : night ? ['#223256','#33456a','#475e7d','#587795','#7491a1']
     : ['#3f854e','#62ad52','#86c957','#afdc60','#d6eb7b'];
   box(0,treeLine + 3,width,20,grass[2]);
   for (let i = 0; i < width / 6; i++) {
@@ -269,14 +423,65 @@ function drawCampus(width, height, night) {
   tree(Math.round(width * .98),ground - 5,compact ? 33 : 47,1);
   tree(Math.round(width * .046),ground - 4,compact ? 25 : 43,1);
 
+  // Decorations sit up on the bank, behind the playable lane.
+  if (ice) {
+    for (let x = -6; x < width + 12; x += between(5,13)) {
+      oval(x,ground - 5,between(8,20),between(3,6),snowShade);
+      oval(x - 2,ground - 6,between(8,16),between(2,4),snow);
+    }
+    decorations = layer();
+    if (holiday) {
+      for (const at of (compact ? [.42,.91] : [.07,.39,.59,.85,.96])) {
+        const x = Math.round(at * width);
+        box(x - 10,ground - 14,8,7,'#145c58');
+        box(x - 7,ground - 14,2,7,'#fff6a8');
+        box(x - 11,ground - 15,10,2,'#38be8c');
+        ornament('gifts',x + 2,ground - 7,13);
+      }
+    } else if (id === 'frost') {
+      for (const pos of [.09,.4,.85]) ornament('snowmen',width * pos,ground - 6,21);
+    } else {
+      for (const pos of [.08,.38,.49,.85,.94]) {
+        const x = Math.round(width * pos);
+        line(x,ground - 9,x + 1,ground - 22,trim);
+        ornament('hearts',x,ground - 21,12);
+      }
+    }
+  } else if (id === 'graduation') {
+    for (const sign of [-1,1]) {
+      const x = center + sign * 22;
+      line(x,treeLine - 1,x,treeLine - 18,trim);
+      box(x,treeLine - 18,9,12,'#6430b4');
+      box(x + 3,treeLine - 16,3,1,'#ffe89a');
+      box(x + 2,treeLine - 15,1,6,'#ffe89a');
+      box(x + 6,treeLine - 15,1,6,'#ffe89a');
+      box(x + 3,treeLine - 12,3,1,'#ffe89a');
+    }
+  }
   const meadow = layer();
+  if (ice) {
+    // The top of the rink sits behind the blades. Long horizontal facets
+    // and diagonal skate marks give the player a moving reference point.
+    const [blue,mid,shine] = night ? ['#5589be','#77aed5','#c1ecff'] : ['#78bbdf','#a2daf4','#eaffff'];
+    box(0,ground - 5,width,17,blue);
+    box(0,ground - 4,width,10,mid);
+    box(0,ground - 5,width,1,shine);
+    box(0,ground + 8,width,1,mid);
+    for (let i = 0; i < width / 3; i++) {
+      const x = between(0,width), y = ground + between(-4,10);
+      box(x,y,between(2,18),1,[mid,blue,shine][i % 3]);
+      if (i % 6 === 0) line(x,y,x + 7,y - 2,shine);
+    }
+    box(0,ground + 11,width,1,night ? '#406497' : '#528ec9');
+    return {distance, campus, meadow, decorations, ground};
+  }
   for (let x = -2; x < width + 5; x += between(5,13)) {
     const r = between(2,6);
     if (Math.abs(x - center) > 13) leaves(x,ground - between(1,4),r,greens[1]);
   }
   for (const x of [0,7,width - 2,width - 15]) leaves(x,ground - 5,between(8,12),greens[2]);
   box(0,ground - 3,width,5,grass[2]);
-  const flowers = night ? ['#c7acf7','#ffdd86','#a88ae2'] : ['#fffef2','#ffde52','#d2a2ff'];
+  const flowers = autumn ? ['#ffbe59','#ec7336','#ffa335'] : night ? ['#c7acf7','#ffdd86','#a88ae2'] : ['#fffef2','#ffde52','#d2a2ff'];
   for (let x = 0; x < width; x += between(1,3)) {
     const y = ground - between(2,6);
     box(x,y,1,ground - y,grass[between(0,3)]);
@@ -287,6 +492,18 @@ function drawCampus(width, height, night) {
       box(x - 1,y - 1,3,1,color);
       box(x,y - 1,1,1,'#fc9940');
     }
+  }
+  if (['clover','blossom','berry','sunflower','halloween','harvest'].includes(id)) {
+    const meadowPen = pen;
+    decorations = layer();
+    const step = id === 'sunflower' ? 22 : 42;
+    for (let x = 8; x < width; x += step + between(-6,6)) {
+      if (Math.abs(x - hero) < 21) continue;
+      const size = id === 'sunflower' ? between(10,15) : id === 'halloween' ? 12 : between(7,10);
+      if (id === 'sunflower' || id === 'blossom') box(x - 1,ground - 11,2,10,'#358446');
+      ornament(scene.item,x,ground - (id === 'sunflower' ? 7 : 3),size);
+    }
+    pen = meadowPen;
   }
   const dirt = night ? ['#171932','#2b2342','#423355','#564362']
     : ['#613f51','#865050','#a9634f','#d28b5c'];
@@ -302,5 +519,5 @@ function drawCampus(width, height, night) {
     box(x,ground + 4 + d,2,1,dirt[0]);
     box(x,ground + between(6,9),between(1,3),1,dirt[between(2,3)]);
   }
-  return { distance, campus, meadow, ground };
+  return { distance, campus, meadow, decorations, ground };
 }

@@ -94,6 +94,61 @@ svg { width: 1.2em; height: 1.2em; display: block; flex: none }
 .theme:hover, .menu:hover { color: var(--violet); transform: translateY(-2px) }
 .menu, .theme .sun, [data-theme="night"] .theme .moon { display: none }
 [data-theme="night"] .theme .sun { display: block; color: #ffde71 }
+.actions { position: relative }
+#calendar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 42px;
+  gap: 9px;
+  font-weight: 680;
+}
+#calendar-toggle svg { width: 22px; height: 22px }
+#calendar-toggle:hover, #calendar-toggle[aria-expanded="true"] { color: var(--violet) }
+#calendar-panel {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(330px, 88vw);
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  box-shadow: 0 12px 38px #100c3438;
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+#calendar-panel label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#calendar-panel > label { justify-content: start; padding-inline: 12px; gap: 10px }
+#calendar-panel input { width: 16px; height: 16px; margin: 0; accent-color: var(--violet); cursor: pointer }
+#calendar-panel small { margin-left: auto; color: var(--quiet); font-weight: 550 }
+#calendar-panel label:hover { background: color-mix(in srgb, var(--violet) 9%, transparent) }
+#calendar-panel label:has(:checked) { background: color-mix(in srgb, var(--violet) 16%, transparent); color: var(--violet) }
+#calendar-panel label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px }
+#calendar-panel input:focus-visible { outline: none }
+.months canvas { width: 28px; height: 24px; image-rendering: pixelated }
 .intro {
   padding-top: clamp(38px, 3.7vw, 60px);
   display: grid;
@@ -199,6 +254,9 @@ h1 {
 #play svg { width: 12px; height: 14px; color: #6940ce }
 #play .mascot-hit { position: absolute; left: 35%; top: 100%; transform: translateX(-50%); width: calc(var(--unit) * 32); height: calc(var(--unit) * 29) }
 #play:hover { transform: translate(-35%,-4px) }
+#campus[data-surface="ice"] #play { bottom: calc(var(--unit) * 49) }
+#campus[data-scene="graduation"] #play { bottom: calc(var(--unit) * 44) }
+#campus:is([data-surface="ice"],[data-scene="graduation"]) .mascot-hit { height: calc(var(--unit) * 43) }
 #campus :is(#start, #duck, #pause, #exit):hover { background: #e6dcff }
 #campus #jump { position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: none; touch-action: none; cursor: pointer }
 /* The jump target covers the scene. Show keyboard focus on the score instead. */
@@ -284,13 +342,14 @@ footer .more svg { transform: rotate(-45deg) }
 
 @media (max-width: 1100px) {
   .prompt { top: 60%; gap: 4px; padding-block: 9px }
+  #calendar-toggle span { display: none }
 }
 @media (max-width: 960px) {
   :root { --edge: 6vw }
   .wrap { width: 88% }
   .mast { padding-block: 22px; gap: 24px }
   .mast nav { gap: 24px }
-  .actions { gap: 16px }
+  .actions { gap: 9px }
   .intro { grid-template-columns: 62% 38% }
   .intro p { max-width: 95% }
   .photo { width: 22vw; margin-right: 0 }
@@ -350,12 +409,17 @@ footer .more svg { transform: rotate(-45deg) }
   #best { font-size: 16px }
 }
 @media (max-width: 414px) {
+  .actions { gap: 5px }
   .contacts { width: 100%; justify-content: space-between; gap: 2px }
   .contacts a { font-size: .88rem }
   .contacts svg { width: 17px; height: 17px }
   .more { font-size: .83rem }
 }
 @media (max-width: 364px) {
+  .actions { gap: 2px }
+  .months label { font-size: .9rem }
+  #calendar-panel > label { padding-inline: 7px }
+  #calendar-panel label { gap: 4px }
   #campus #duck { padding-inline: 6px }
   .scoreboard { padding-inline: 6px }
   .prompt { top: 61%; gap: 4px; padding-block: 5px }
