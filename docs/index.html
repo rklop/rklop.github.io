@@ -105,11 +105,12 @@
           <span class="mascot-hit" aria-hidden="true"></span>
         </button>
         <div class="controls" hidden>
-          <div class="scoreboard"><span id="score">0 / 8</span><span id="best"></span></div>
+          <div class="scoreboard"><span id="score">Score 0</span><span id="best"></span></div>
+          <button id="duck" hidden aria-keyshortcuts="ArrowDown s"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M5 0h4v8h2V6h3v3h-2v2h-2v2H8v1H6v-1H4v-2H2V9H0V6h3v2h2Z" fill="currentColor"/></svg>Duck</button>
           <button id="pause" aria-label="Pause game" title="Pause game"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zm5 0h3v10H7z" fill="currentColor"/></svg></button>
           <button id="exit" aria-label="Exit game" title="Exit game"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M1 11 11 1" stroke="currentColor" stroke-width="2"/></svg></button>
         </div>
-        <button id="jump" hidden aria-label="Jump"></button>
+        <button id="jump" hidden aria-label="Jump" aria-keyshortcuts="Space ArrowUp w"></button>
         <div class="prompt" hidden>
           <strong id="message"></strong>
           <span id="instructions"></span>
@@ -196,31 +197,33 @@
         <a class="more" href="assets/Rocky-Klopfenstein-Resume.pdf">Résumé<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <article class="entry">
-        <div class="label">Summer 2026</div>
+        <div class="label">Jun – Aug 2026 <small>Redwood City, CA</small></div>
         <div>
           <h3>Box <span>Software Engineering Intern</span></h3>
-          <p>I worked on distributed file operations and AI content workflows. I moved a feature handling over 50,000 operations a day from PHP to Java.</p>
+          <p>I optimized how Box distributes large file operations across servers, cutting processing time by 45% and saving about $2 million.</p>
+          <p>I migrated a feature that handles over 50,000 operations a day from PHP to Java APIs. I also worked with the Box AI team on tools for processing enterprise content.</p>
         </div>
       </article>
       <article class="entry">
-        <div class="label">May 2025 – present</div>
+        <div class="label">May 2025 – present <small>Remote</small></div>
         <div>
           <h3>Amherst College &amp; VMware <span>Undergraduate Researcher</span></h3>
-          <p>I build tools that use automated reasoning to check AI-generated queries and programs. That includes running thousands of verification jobs on Amherst’s computing cluster.</p>
+          <p>For SpotIt, I built a pipeline that generates small databases to show when two SQL queries produce different answers. I ran over 3,500 verification jobs on Amherst’s computing cluster to evaluate ten text-to-SQL systems.</p>
+          <p>My work on Viverra focused on C code. I wrote a Python pipeline that sends compiler errors back to the model so it can revise its code, then runs verification tools in parallel to check the model’s claims.</p>
         </div>
       </article>
       <article class="entry">
-        <div class="label">Spring 2025</div>
+        <div class="label">Feb – May 2025 <small>New York, NY</small></div>
         <div>
           <h3>PeakSpan Capital <span>AI Software Engineering Intern</span></h3>
-          <p>I built a filter that helped analysts spot new B2B software concepts in a market intelligence database.</p>
+          <p>I built and deployed a tool to help analysts spot emerging ideas in B2B software. It narrowed a list of 470,000 concepts to 80,000 by combining frequency filters, regular expressions, and a GPT-4o mini classifier.</p>
         </div>
       </article>
       <article class="entry">
-        <div class="label">Spring 2025</div>
+        <div class="label">Jan – May 2025 <small>Amherst, MA</small></div>
         <div>
           <h3>Amherst College NLP Lab <span>Research Assistant</span></h3>
-          <p>I explored whether adding information about sentence meaning could help models detect factual errors in generated text.</p>
+          <p>I studied whether a structured description of a sentence’s meaning could help models catch factual errors in generated text. I fine-tuned FactKB for both classification and regression using Hugging Face and scheduled training runs on Amherst’s A100 GPUs with Slurm.</p>
         </div>
       </article>
     </section>
