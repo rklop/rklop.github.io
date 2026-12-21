@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f9ff">
+  <title>Rocky Klopfenstein · Computer Science &amp; Mathematics</title>
+  <meta name="description" content="I'm Rocky, a computer science and math student at Amherst College. I build AI systems and study how to verify the code they write. Explore my thesis, research and projects.">
+  <meta property="og:title" content="Rocky Klopfenstein">
+  <meta property="og:description" content="Automated reasoning, software engineering, and a little game on the Amherst campus.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://rklop.github.io/assets/rocky.jpg">
+  <link rel="canonical" href="https://rklop.github.io/">
+  <link rel="icon" href="assets/rk.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('campus-theme') === 'night') document.documentElement.dataset.theme = 'night';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="campus.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M5.5 5H19v13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m3.2 6.2 7.6 6.1q1.2 1 2.4 0l7.6-6.1" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.19-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.17a10.94 10.94 0 0 1 5.76 0c2.2-1.48 3.16-1.17 3.16-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.15c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" d="M3.4 1.5h17.2a1.9 1.9 0 0 1 1.9 1.9v17.2a1.9 1.9 0 0 1-1.9 1.9H3.4a1.9 1.9 0 0 1-1.9-1.9V3.4a1.9 1.9 0 0 1 1.9-1.9ZM6.35 8a1.79 1.79 0 1 0 0-3.58 1.79 1.79 0 0 0 0 3.58ZM4.8 19.4h3.1V9.5H4.8ZM10 9.5v9.9h3.08v-4.9c0-1.3.25-2.56 1.87-2.56 1.58 0 1.6 1.48 1.6 2.65v4.81h3.08v-5.44c0-2.68-.58-4.73-3.71-4.73-1.5 0-2.51.83-2.94 1.63h-.04V9.5Z"/>
+    </symbol>
+    <symbol id="scholar" viewBox="0 0 24 24">
+      <path d="m1 9 11-5.5L23 9l-11 5.5L1 9Zm4 2v6q7 5 14 0v-6M23 9v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 11 13">
+      <path fill="currentColor" d="M5 0h1v3h1v1h1v1h2v1h1v1h-1v1H8v1H7v1H6v3H5v-3H4V9H3V8H1V7H0V6h1V5h2V4h1V3h1Z"/>
+      <path fill="var(--shine)" d="M5 3h1v2h1v1h2v1H7v1H6v2H5V8H4V7H2V6h2V5h1Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#research">Skip to research</a>
+  <main>
+    <div class="sky">
+      <header class="wrap mast">
+        <a href="#top" class="brand" aria-label="Rocky Klopfenstein home">
+          <svg aria-hidden="true" viewBox="0 0 27 13" fill="currentColor" shape-rendering="crispEdges">
+            <path fill-rule="evenodd" d="M0 0H9V1H10V2H11V6H10V7H8V8H9V9H10V10H11V13H7V11H6V10H5V9H4V8H3V13H0ZM3 3H8V5H3Z"/>
+            <path d="M13 0H16V5H17V4H18V3H19V1H20V0H24V2H23V3H22V4H21V5H20V7H21V8H22V9H23V10H24V13H20V12H19V10H18V9H17V8H16V13H13Z"/>
+            <path fill="var(--violet)" d="M25 10H28V13H25Z"/>
+          </svg>
+        </a>
+        <nav id="nav" aria-label="Main">
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+        </nav>
+        <div class="actions">
+          <a class="resume" href="assets/Rocky-Klopfenstein-Resume.pdf">Résumé<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="theme" aria-label="Switch to night" title="Switch to night" hidden>
+            <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h5v2h-2v2h-1v5h2v2h2v1h5v-1h2v4h-2v2h-2v2h-3v1H9v-1H6v-2H4v-3H2V9h2V6h2V4h3zm0 4H7v2H6v2H5v5h1v2h2v2h7v-1h2v-1h-3v-1h-3v-2H9v-2H8V8h1z" fill-rule="evenodd"/><path d="M18 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg>
+            <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11 0h2v4h-2zM11 20h2v4h-2zM0 11h4v2H0zm20 0h4v2h-4zM3 3h3v3H3zm15 0h3v3h-3zM3 18h3v3H3zm15 0h3v3h-3zM9 6h6v2h2v2h1v5h-2v2h-2v1H9v-2H7v-2H6V9h2V8h1z"/></svg>
+          </button>
+          <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="wrap intro">
+        <h1>Rocky<br>Klopfenstein<span class="dot">.</span></h1>
+        <div class="photo">
+          <div class="portrait"><div><img src="assets/rocky.jpg" alt="Rocky Klopfenstein" width="2048" height="2098" fetchpriority="high"></div></div>
+          <svg class="spark large" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="spark little" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="spark side" aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+        <p>I study computer science and math at <a href="https://www.amherst.edu/">Amherst College</a>&nbsp;(’27). I build tools to catch bugs in AI-generated code that passes all its tests.</p>
+        <div class="contacts">
+          <a href="mailto:rklopfenstein27@amherst.edu"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+          <a href="https://github.com/rklop"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/rockyklop"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=VoTI91wAAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#scholar"/></svg>Scholar</a>
+        </div>
+      </div>
+      <section id="campus" aria-label="Mammoth Dash mini game" hidden>
+        <canvas id="view" aria-hidden="true"></canvas>
+        <button id="play" aria-label="Play game, Mammoth Dash">
+          <svg aria-hidden="true" viewBox="0 0 10 12"><path fill="currentColor" d="M0 0h2v1h2v1h2v2h2v1h2v2H8v1H6v2H4v1H2v1H0Z"/></svg>Play game
+          <span class="mascot-hit" aria-hidden="true"></span>
+        </button>
+        <div class="controls" hidden>
+          <div class="scoreboard"><span id="score">0 / 8</span><span id="best"></span></div>
+          <button id="pause" aria-label="Pause game" title="Pause game"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zm5 0h3v10H7z" fill="currentColor"/></svg></button>
+          <button id="exit" aria-label="Exit game" title="Exit game"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M1 11 11 1" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+        <button id="jump" hidden aria-label="Jump"></button>
+        <div class="prompt" hidden>
+          <strong id="message"></strong>
+          <span id="instructions"></span>
+          <button id="start"></button>
+        </div>
+        <div id="updates" role="status" class="visually-hidden"></div>
+      </section>
+    </div>
+
+    <section class="wrap work" id="research">
+      <div class="section-head">
+        <h2><img src="assets/book.svg" width="42" height="42" alt="">Research</h2>
+        <a class="more" href="https://scholar.google.com/citations?user=VoTI91wAAAAJ&amp;hl=en">Google Scholar<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <article class="entry">
+        <div class="label">Senior thesis <small>In progress</small></div>
+        <div>
+          <h3><a href="https://github.com/rklop/thesis-amherst">Evaluating software engineering agents<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>Two patches pass the same tests. Do they behave the same way? Across 100 software issues, I generated tests to tell competing patches apart, then used those tests to check the next round of fixes.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">NeurIPS 2026</div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2605.14972">Viverra: Text-to-Code with Guarantees<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>We ask a model to write C code and make claims about what it does. We then use bounded model checking to show readers which claims we could verify.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">ICLR 2026</div>
+        <div>
+          <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/70e692da44c19710386648694e2b899b-Abstract-Conference.html">SpotIt: Evaluating Text-to-SQL Evaluation with Formal Verification<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>Two SQL queries can return identical results by coincidence. We search for a database that makes their answers differ, exposing mistakes a single test database can miss.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">Preprint <small>2026</small></div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2603.04334">SpotIt+: Verification-based Text-to-SQL Evaluation with Database Constraints<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>What if a counterexample could never occur in a real database? We learn constraints from example data and use them to find more realistic cases where two queries disagree.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">Under review</div>
+        <div>
+          <h3>Evaluating generated SQL and code</h3>
+          <p>We study what happens to benchmark scores when we design tests around each proposed solution. The manuscript is currently in anonymous review.</p>
+        </div>
+      </article>
+    </section>
+    <section class="wrap work" id="projects">
+      <div class="section-head">
+        <h2><img src="assets/computer.svg" width="42" height="42" alt="">Projects</h2>
+        <a class="more" href="https://github.com/rklop?tab=repositories">All on GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="projects">
+        <article>
+          <h3><a href="https://github.com/rklop/SURF_2025">Text-to-SQL verification<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>A pipeline that reads a database schema, turns a question into SQL, and checks the query against a reference using veriEQL.</p>
+          <small>Python · SQL · SMT solvers</small>
+        </article>
+        <article>
+          <h3><a href="https://github.com/rklop/tagging-the-switch">Tagging the Switch<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>I compared three ways of training a model to identify each word’s language and part of speech in tweets that switch between English and Spanish.</p>
+          <small>PyTorch · XLM-RoBERTa</small>
+        </article>
+        <article>
+          <h3><a href="https://github.com/rklop/Drop-AI">Drop AI<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>A HackMIT project that sorts incoming emails, drafts replies, and pulls key details out of PDFs.</p>
+          <small>Next.js · Flask · Gemini</small>
+        </article>
+        <article>
+          <h3><a href="https://github.com/rklop/edge-detector">Edge detector<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>An image processor that traces outlines by measuring changes in brightness across neighboring pixels.</p>
+          <small>Java · Sobel operators</small>
+        </article>
+      </div>
+    </section>
+    <section class="wrap work" id="experience">
+      <div class="section-head">
+        <h2><img src="assets/bag.svg" width="42" height="42" alt="">Experience</h2>
+        <a class="more" href="assets/Rocky-Klopfenstein-Resume.pdf">Résumé<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <article class="entry">
+        <div class="label">Summer 2026</div>
+        <div>
+          <h3>Box <span>Software Engineering Intern</span></h3>
+          <p>I worked on distributed file operations and AI content workflows. I moved a feature handling over 50,000 operations a day from PHP to Java.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">May 2025 – present</div>
+        <div>
+          <h3>Amherst College &amp; VMware <span>Undergraduate Researcher</span></h3>
+          <p>I build tools that use automated reasoning to check AI-generated queries and programs. That includes running thousands of verification jobs on Amherst’s computing cluster.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">Spring 2025</div>
+        <div>
+          <h3>PeakSpan Capital <span>AI Software Engineering Intern</span></h3>
+          <p>I built a filter that helped analysts spot new B2B software concepts in a market intelligence database.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="label">Spring 2025</div>
+        <div>
+          <h3>Amherst College NLP Lab <span>Research Assistant</span></h3>
+          <p>I explored whether adding information about sentence meaning could help models detect factual errors in generated text.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="email" href="mailto:rklopfenstein27@amherst.edu"><svg aria-hidden="true"><use href="#mail"/></svg>rklopfenstein27@amherst.edu</a>
+    <a class="more" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

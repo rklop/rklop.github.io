@@ -1,0 +1,306 @@
+// Draw once per size and theme. Only the game moves these layers.
+function drawCampus(width, height, night) {
+  const ground = height - 10;
+  const compact = width < 320;
+  let pen, seed = 1729;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const between = (a, b) => a + Math.floor(random() * (b - a + 1));
+  function layer() {
+    const sheet = document.createElement('canvas');
+    sheet.width = width;
+    sheet.height = height;
+    pen = sheet.getContext('2d');
+    return sheet;
+  }
+  function box(x, y, w, h, color) {
+    pen.fillStyle = color;
+    pen.fillRect(Math.round(x), Math.round(y), w, h);
+  }
+  function oval(x, y, rx, ry, color) {
+    for (let i = -ry; i <= ry; i++) {
+      const dx = Math.round(rx * Math.sqrt(1 - (i / (ry + .4)) ** 2));
+      box(x - dx, y + i, 2 * dx + 1, 1, color);
+    }
+  }
+  function line(x0, y0, x1, y1, color, thickness = 1) {
+    const length = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+    for (let i = 0; i <= length; i++) {
+      box(x0 + (x1 - x0) * i / length, y0 + (y1 - y0) * i / length, thickness, thickness, color);
+    }
+  }
+
+  const distance = layer();
+  if (night) {
+    for (let i = 0; i < width / 5; i++) {
+      const x = between(0,width), y = between(0,ground - 20);
+      if (i % 19 === 0) {
+        box(x - 1, y, 3, 1, '#a09bda');
+        box(x, y - 1, 1, 3, '#a09bda');
+      }
+      box(x, y, 1, 1, i % 3 ? '#ddd3ff' : '#9790d2');
+    }
+  }
+  function cloud(x, y, size) {
+    const shade = night ? '#625e97' : '#c7dff8';
+    const milk = night ? '#7671ad' : '#fbfdff';
+    const fill = night ? '#696799' : '#ecf6ff';
+    const length = Math.round(size * 4.3);
+    box(x - length / 2, y, length, 1, shade);
+    for (let i = 0; i < 7; i++) {
+      const left = Math.round(x + (i - 3) * size * .52);
+      const r = Math.max(2, Math.round(size * (1 - Math.abs(i - 3) * .22) * (.72 + random() * .45)));
+      oval(left, y - 1, r + 2, r, milk);
+      box(left - r, y - 1, r * 2, 3, fill);
+      if (i % 2) box(left - r, y, r, 1, shade);
+    }
+    pen.clearRect(x - length, y + 2, length * 2, size + 2);
+    box(x - length / 2 - 4, y - 1, 8, 2, milk);
+    box(x + length / 2 - 5, y - 2, 9, 2, milk);
+    box(x + length / 2 + 6, y - 1, 5, 1, milk);
+  }
+  cloud(width * .065,ground - 61,10);
+  if (!compact) cloud(width * .38,ground - 49,7);
+  cloud(width * .53,ground - 65,5);
+  cloud(width * .925,ground - 57,12);
+
+  const peaks = night
+    ? ['#655e98','#57568a','#414976','#363e67']
+    : ['#becaef','#a0b8e3','#82acda','#6b9fbc'];
+  // The ridge line closes at the seam so it can scroll continuously.
+  function ridge(base, amp, phase, color, shade) {
+    let roughness = 0;
+    for (let x = 0; x <= width; x++) {
+      const a = x / width * Math.PI * 2;
+      roughness = roughness * .84 + random() * 1.5 - .75;
+      const curve = Math.cos(a * 3 + phase) * .52 + Math.sin(a * 5 + phase * 3) * .24 +
+        Math.sin(a * 9 - phase) * .2 + Math.cos(a * 13 + phase) * .12;
+      const y = Math.round(ground - base + amp * curve + roughness);
+      box(x, y, 1, height, color);
+      if (shade && random() < .64) {
+        const start = y + between(2,5);
+        line(x,start,x - 7,start + 5,shade);
+      }
+    }
+  }
+  ridge(36,14,.8,peaks[0]);
+  ridge(28,13,-1.3,peaks[1],peaks[0]);
+  ridge(21,11,2.7,peaks[2]);
+  ridge(16,7,-.7,peaks[3]);
+
+  const campus = layer();
+  const treeLine = ground - 12;
+  const backdrop = night ? ['#292f50','#384269','#475282'] : ['#508b94','#70b39c','#91c8ac'];
+  for (let x = -3; x < width + 10; x += between(2,6)) {
+    const y = treeLine - between(1,6);
+    oval(x,y,between(3,8),between(4,8),backdrop[1]);
+    oval(x - 1,y - 3,between(2,4),between(2,4),backdrop[2]);
+    oval(x + 2,y + 3,between(3,5),between(3,5),backdrop[0]);
+  }
+
+  const brick = night ? '#67475e' : '#bf7062';
+  const darkBrick = night ? '#382f4f' : '#8c5060';
+  const tile = night ? '#202345' : '#555576';
+  const trim = night ? '#c6bfea' : '#fff3d6';
+  const wall = night ? '#918ab9' : '#e2d9d2';
+  const shadow = night ? '#5c5c84' : '#ada9b8';
+  const stone = night ? '#37375b' : '#736679';
+  const dark = night ? '#181939' : '#403d60';
+  const windowPane = () => night && random() < .65 ? '#ffd480' : dark;
+
+  function hall(x,y,w,floors) {
+    const top = y - floors * 6 - 2;
+    box(x,top,w,y - top,brick);
+    box(x + w - 5,top,5,y - top,darkBrick);
+    box(x,top,w - 5,2,darkBrick);
+    box(x + 3,top - 9,2,7,darkBrick);
+    box(x + w - 10,top - 8,3,7,brick);
+    for (let i = 0; i < 6; i++) box(x - 1 + i,top - i - 1,w + 2 - i * 2,1,tile);
+    box(x - 1,top - 1,w + 2,1,wall);
+    box(x + 5,top - 6,w - 10,1,stone);
+    for (let i = 0; i < floors; i++) {
+      for (let j = 2; j < w - 1; j += 5) {
+        const wy = top + 2 + i * 6;
+        box(x + j,wy,2,4,wall);
+        box(x + j,wy,2,3,windowPane());
+        box(x + j,wy + 1,2,1,stone);
+      }
+    }
+    box(x,y - 1,w,1,shadow);
+  }
+
+  function chapel(cx,y) {
+    // Johnson Chapel's columned portico, clock and cupola.
+    const t = y - 23;
+    box(cx - 16,t,38,22,darkBrick);
+    box(cx - 16,t,31,22,brick);
+    for (let i = 0; i < 26; i++) {
+      box(cx + between(-15,13),t + between(2,20),2,1,darkBrick);
+    }
+    for (const dx of [-14,-9,7,12,17]) {
+      for (const dy of [4,12]) {
+        box(cx + dx,t + dy,3,6,wall);
+        box(cx + dx + 1,t + dy,2,5,windowPane());
+      }
+    }
+    box(cx - 3,y - 11,6,10,trim);
+    box(cx - 2,y - 10,4,9,night ? '#ffc262' : '#285258');
+    box(cx - 1,t + 6,3,3,wall);
+    box(cx,t + 7,1,1,dark);
+    for (let i = 0; i < 10; i++) {
+      box(cx - 17 + i * 2,t - i,41 - i * 2,1,tile);
+    }
+    // The belfry sits behind the white pediment.
+    const c = t - 23;
+    box(cx - 7,c,16,18,shadow);
+    box(cx - 7,c,13,18,wall);
+    box(cx - 6,c + 1,11,14,trim);
+    box(cx - 5,c + 1,1,13,wall);
+    box(cx + 4,c + 1,1,13,wall);
+    oval(cx,c + 7,4,4,stone);
+    oval(cx,c + 7,3,3,dark);
+    box(cx,c + 4,1,4,trim);
+    box(cx,c + 7,3,1,trim);
+    box(cx - 8,c - 1,18,2,wall);
+    box(cx - 8,c - 2,18,1,trim);
+    box(cx - 5,c - 10,12,8,shadow);
+    box(cx - 5,c - 10,10,8,trim);
+    for (const dx of [-3,1,5]) {
+      box(cx + dx,c - 8,2,5,tile);
+      box(cx + dx,c - 6,2,1,stone);
+    }
+    box(cx - 6,c - 11,14,2,wall);
+    box(cx - 5,c - 12,12,1,tile);
+    box(cx - 4,c - 14,10,2,tile);
+    box(cx - 2,c - 15,6,1,tile);
+    box(cx,c - 21,1,7,stone);
+    box(cx + 1,c - 21,4,3,night ? '#b198ff' : '#6942ae');
+    box(cx + 5,c - 20,3,3,night ? '#9574e9' : '#533487');
+    for (let i = 0; i <= 8; i++) {
+      box(cx - 18 + 2 * i,t - i,37 - 4 * i,1,trim);
+      if (i < 7) box(cx - 14 + 2 * i,t - i,29 - 4 * i,1,wall);
+    }
+    box(cx - 18,t + 1,37,3,trim);
+    box(cx - 18,t + 2,37,1,shadow);
+    for (const dx of [-16,-7,5,14]) {
+      box(cx + dx + 1,t + 4,3,18,darkBrick);
+      box(cx + dx,t + 4,3,18,wall);
+      box(cx + dx,t + 4,2,18,trim);
+      box(cx + dx - 1,t + 4,5,1,trim);
+      box(cx + dx - 1,t + 20,5,2,trim);
+    }
+    for (let i = 0; i < 3; i++) box(cx - 18 - i,y - 2 + i,38 + i * 2,1,i % 2 ? stone : wall);
+  }
+  const center = Math.round(width * (compact ? .725 : .693));
+  hall(center - 62,treeLine + 3,39,3);
+  hall(center + 26,treeLine + 4,45,3);
+  chapel(center,treeLine + 4);
+
+  const greens = night ? [
+    ['#1c2446','#283856','#324971','#3b5986','#5976a1'],
+    ['#1a213c','#253156','#304e65','#366779','#507c8f'],
+    ['#151c38','#212f49','#24485b','#365b74','#466b85']
+  ] : [
+    ['#315776','#367879','#57a277','#89c361','#b7d969'],
+    ['#264968','#32676b','#488a65','#72b958','#a4d65b'],
+    ['#254056','#2f6160','#39875e','#60ad54','#9aca4d']
+  ];
+
+  // Build uneven tufts with highlights on their upper-left faces.
+  function leaves(x,y,r,colors) {
+    oval(x,y,r,r,colors[0]);
+    for (let i = 0; i < 10; i++) {
+      const angle = Math.PI * i / 5;
+      const dx = Math.round(Math.cos(angle) * r * .72);
+      const dy = Math.round(Math.sin(angle) * r * .67);
+      const s = Math.max(2,Math.round(r * (.28 + random() * .22)));
+      oval(x + dx,y + dy,s,s,dy > 0 ? colors[0] : colors[2]);
+    }
+    oval(x,y - 1,r,r - 1,colors[1]);
+    for (let i = 0; i < r * 3; i++) {
+      const dx = between(-r,r), dy = between(-r,r);
+      if (dx * dx + dy * dy > r * r) continue;
+      const light = (-dy - dx * .45) / r;
+      const tone = Math.max(1,Math.min(4,Math.round(2 + light * 1.6 + random() - .55)));
+      const s = between(1,Math.max(2, Math.floor(r / 3)));
+      oval(x + dx,y + dy,s,Math.max(1,s - 1),colors[tone]);
+      if (tone > 1) box(x + dx - 1,y + dy - s,between(1,3),1,colors[Math.min(4,tone + 1)]);
+    }
+    for (let i = 0; i < r * 2; i++) {
+      const dx = between(-r,r), dy = between(-r, Math.ceil(r / 2));
+      if (dx * dx + dy * dy < r * r) box(x + dx,y + dy,between(1,2),1,colors[dy < 0 ? 4 : 2]);
+    }
+  }
+  function tree(x,y,scale,palette = 0) {
+    const colors = greens[palette];
+    const bark = night ? '#201c3a' : '#624057';
+    const light = night ? '#3d3550' : '#945c50';
+    const top = y - scale;
+    const thick = Math.max(2,Math.round(scale / 9));
+    const h = Math.floor(thick / 2);
+    box(x - h,top,thick,scale,bark);
+    box(x - h,top,h,scale - 1,light);
+    for (let i = 0; i < h; i++) box(x - h - i,y - h + i,thick + 2 * i,1,bark);
+    line(x, y - scale * .25, x - scale * .3, top + scale * .39, bark, h);
+    line(x, y - scale * .36, x + scale * .29, top + scale * .32, bark, h);
+    const r = Math.max(3, Math.round(scale * .27));
+    for (const [a,b,s] of [[0,1.5,1],[-.95,1.25,.8],[.93,1.15,.86],[.82,.35,.77],[-.53,.28,.96],[.06,-.33,.83]]) {
+      leaves(Math.round(x + a * r), Math.round(top + b * r), Math.round(r * s), colors);
+    }
+  }
+
+  const grass = night ? ['#223256','#33456a','#475e7d','#587795','#7491a1']
+    : ['#3f854e','#62ad52','#86c957','#afdc60','#d6eb7b'];
+  box(0,treeLine + 3,width,20,grass[2]);
+  for (let i = 0; i < width / 6; i++) {
+    box(between(0,width),treeLine + between(3,10),between(3,19),1,grass[between(1,3)]);
+  }
+  for (let x = 0; x <= width; x += between(6,14)) {
+    if (Math.abs(x - center) > 19) leaves(x,treeLine,between(3,7),greens[0]);
+  }
+  for (const [position,size] of [[.12,18],[.28,21],[.41,25],[.47,16],[.89,21]]) {
+    const x = Math.round(width * position);
+    if (Math.abs(x - center) > 29 && !(compact && position < .38)) tree(x,ground - 6,size,0);
+  }
+  tree(center - 30,ground - 7,compact ? 17 : 25,1);
+  tree(center + 33,ground - 7,compact ? 22 : 31,0);
+  tree(Math.round(width * .98),ground - 5,compact ? 33 : 47,1);
+  tree(Math.round(width * .046),ground - 4,compact ? 25 : 43,1);
+
+  const meadow = layer();
+  for (let x = -2; x < width + 5; x += between(5,13)) {
+    const r = between(2,6);
+    if (Math.abs(x - center) > 13) leaves(x,ground - between(1,4),r,greens[1]);
+  }
+  for (const x of [0,7,width - 2,width - 15]) leaves(x,ground - 5,between(8,12),greens[2]);
+  box(0,ground - 3,width,5,grass[2]);
+  const flowers = night ? ['#c7acf7','#ffdd86','#a88ae2'] : ['#fffef2','#ffde52','#d2a2ff'];
+  for (let x = 0; x < width; x += between(1,3)) {
+    const y = ground - between(2,6);
+    box(x,y,1,ground - y,grass[between(0,3)]);
+    if (random() < .34) box(x + 1,y - 1,1,2,grass[3]);
+    if (random() < .17) {
+      const color = flowers[between(0,2)];
+      box(x,y - 2,1,3,color);
+      box(x - 1,y - 1,3,1,color);
+      box(x,y - 1,1,1,'#fc9940');
+    }
+  }
+  const dirt = night ? ['#171932','#2b2342','#423355','#564362']
+    : ['#613f51','#865050','#a9634f','#d28b5c'];
+  box(0,ground,width,10,dirt[1]);
+  box(0,ground,width,4,grass[0]);
+  box(0,ground,width,2,grass[3]);
+  box(0,ground + 2,width,1,grass[1]);
+  box(0,ground + 4,width,1,dirt[0]);
+  for (let x = 0; x < width; x += between(1,4)) {
+    const d = between(0,2);
+    box(x,ground,between(1,3),1,grass[4]);
+    box(x,ground + 3,2,d + 1,grass[0]);
+    box(x,ground + 4 + d,2,1,dirt[0]);
+    box(x,ground + between(6,9),between(1,3),1,dirt[between(2,3)]);
+  }
+  return { distance, campus, meadow, ground };
+}
