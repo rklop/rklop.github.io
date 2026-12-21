@@ -88,6 +88,21 @@
     ' #bbb## +++ggg++',
     '  +++      +++'
   ];
+  // Offsets from the glider's top left. Classic keeps the bare squirrel.
+  const accessories = {
+    frost:      {icon:'beanie',     x:2,  y:-5},
+    valentine:  {icon:'heartBand',  x:2,  y:-3},
+    clover:     {icon:'topHat',     x:2,  y:-4},
+    blossom:    {icon:'blossoms',   x:2,  y:-2},
+    graduation: {icon:'cap',        x:2,  y:-5},
+    berry:      {icon:'berryCap',   x:2,  y:-4},
+    festival:   {icon:'shades',     x:1,  y:5},
+    sunflower:  {icon:'sunHat',     x:2,  y:-3},
+    orchard:    {icon:'appleBeret', x:2,  y:-4},
+    halloween:  {icon:'witchHat',   x:2,  y:-6},
+    harvest:    {icon:'scarf',      x:9,  y:-3},
+    holiday:    {icon:'elfHat',     x:3,  y:-5}
+  };
   function glider(x, seconds, fur) {
     const edge = mode() && fur !== coats[4] ? '#d5d3f2' : fur['#'];
     const wave = reduced.matches ? 0 : Math.sin(seconds * 6);
@@ -101,6 +116,8 @@
         pen.fillRect(x + col, y + row + tail, 1, 1);
       }
     }
+    const gear = accessories[scene.id];
+    if (gear && campusIcons[gear.icon]) pen.drawImage(campusIcons[gear.icon],x + gear.x,y + gear.y);
   }
   function rect(x,y,w,h,ink) {
     pen.fillStyle = ink;

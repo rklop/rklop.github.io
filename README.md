@@ -18,6 +18,6 @@ Run `python3 -m http.server 4173 --bind 127.0.0.1 --directory docs` and open [th
 
 ## Updates
 
-Preview any month with `?month=1` through `?month=12`, or use `?month=classic`. These links leave visitors’ saved preferences intact. [Holiday Skate](https://rklop.github.io/?month=12) features skates, wrapped gifts and snowfall.
+Preview any month with `?month=1` through `?month=12`, or use `?month=classic`. These links leave visitors’ saved preferences intact. Each month gives the flying squirrels a different accessory, from May’s graduation cap to December’s elf hat in [Holiday Skate](https://rklop.github.io/?month=12). Classic leaves the squirrels as they are.
 
 GitHub Pages serves `/docs` from the `main` branch. Commit changes and push to `main` to update the site. Only include public material in the repository.

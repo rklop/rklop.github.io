@@ -45,7 +45,7 @@ const campusCalendar = (() => {
   };
 })();
 
-// These little drawings are shared by the calendar, the campus and the course.
+// The calendar, campus, course and squirrel accessories share a pixel palette.
 const campusIcons = (() => {
   const inks = {
     '#':'#231934', w:'#fff9ec', i:'#9bdfff', b:'#408bc6', B:'#244477',
@@ -112,6 +112,59 @@ const campusIcons = (() => {
       '   ###  ###', '  #yoy##yoy#', '  #oyyyyyyo#', ' ############',
       ' #prrryyrrrR#', ' #rrrryyrrrR#', ' #RRRRooRRRR#', '  #prryyrrR#',
       '  #rrryyrrR#', '  #rrryyrrR#', '  #RRRooRRR#', '  ##########'
+    ],
+    beanie: [
+      '      ###', '     #www#', '     #wwi#', '    ##ii##',
+      '   #iibbbb#', '  #ibbbbbbB#', '  #ibwbbwbB#', '  #bbbbbbBB#',
+      ' #wwwwwwwwwi#', ' #iiiiiiiiib#', '  ##########'
+    ],
+    heartBand: [
+      '    ##  ##', '   #pp##rr#', '  #pwprrrrR#', '  #prrrrrrR#',
+      '   #rrrrrR#', '    #rrrR#', '  ###RrR###', ' #ppppppppr#', '  #########'
+    ],
+    topHat: [
+      '  ##########', '  #gggggggG#', '  #ggGGGGGd#', '   #gGGGGd#',
+      '   #gGGGGd#', '   ##yyy###', '   ##y#y###', ' ###dyyyGd###',
+      '#ggggggggggGG#', ' ############'
+    ],
+    blossoms: [
+      '       ##', '  ##  #ww# ##', ' #ww##wppw#g#', '#wppwpwyypp#',
+      '#pyyp#rppwGG#', ' #ppwG#ww#gG#', '#gwwGgG##GG#', ' ##########'
+    ],
+    berryCap: [
+      '       ##', '    ###g# #', '   #ggGggg#', '  ##rggGGR#',
+      '  #prrGrrrR#', ' #pryrrryrR#', ' #rrrryrrrR#', ' #ryrrrryrRR#',
+      ' #rrryrrrrRR#', '  ##########'
+    ],
+    shades: [
+      ' ###########', '#rrrrrrrrrrrr#', '#rwiib#r#####', '#riibB#r#',
+      ' #rBB#r#', '  #rrr#', '   ###'
+    ],
+    sunHat: [
+      '    ######', '   #YYYyt#y#', '   #Yyytyyyy#', '   #yytyyAAoy#',
+      '   #GGGgoAAy#', ' ##ggGGGyyyo#', '#YYYyyyyyyoyy#', '#tttttttttttt#',
+      ' ############'
+    ],
+    appleBeret: [
+      '     ##  ####', '     #t##ggg#', '      #aggG#', '    ###a###',
+      '  ##pprrrrr#', ' #pwwrrrrrrR#', ' #prrrrrrrRR#', '  #rrrrrrRR#',
+      '   #RRRRRR#', '    ######'
+    ],
+    witchHat: [
+      '        #####', '       #llvvV#', '      #lvV###', '     #lvvV#',
+      '     #lvvV#', '    #lvvvVV#', '    #vvvVVV#', '   #ooyyooo#',
+      '   #OOyyOOO#', ' ##vvvvvvvVV#', '#llvvvvvvVVVV#', ' ############'
+    ],
+    scarf: [
+      '       #######', '      #rrryrr#', '     #rrryyr#', '    #rrRR###',
+      '    #yrR#  ##', '   #yyR####y#', '   #rrRrrryr#', '   #rrRRRyrR#',
+      '  #yyy######', '  #rrR#', ' #rrR#', ' #ryR#',
+      '#ryyR#', '#rrR#', ' #RR#', '  ##'
+    ],
+    elfHat: [
+      '     #####', '    #ggggG#', '   #ggggGGG#', '  #gggGGd#G#',
+      '  #gggGG# ###', ' #gggGGd##Yyy#', ' #ggGGGG##yyo#', ' #wwwwwww####',
+      '#prwrrrwrrR#', '#rwrrrwrrrR#', ' ##########'
     ]
   };
   const sprites = {};
