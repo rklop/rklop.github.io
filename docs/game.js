@@ -17,8 +17,7 @@
 
   const colors = {
     '#':'#251937', p:'#8050cb', s:'#51327e', h:'#b88cf5',
-    w:'#fff8de', t:'#ffcd76', a:'#a04826', r:'#e37a90',
-    o:'#ed7936', f:'#ffad56', c:'#ffdb98'
+    w:'#fff8de', t:'#ffcd76', r:'#e37a90'
   };
   // The outline, ears, trunk and tusk share a silhouette across all frames.
   const mammoth = [
@@ -55,27 +54,30 @@
     ' #ssttt#ssssstt#www######',
     '  ############# ###'
   ];
-  // A cream gliding membrane and a curled tail distinguish the squirrel
-  // from the rectangular stacks, even at the smallest canvas size.
+  // Amherst's black squirrels get a silver edge against the trees at night.
+  const fur = {
+    '#':'#090911', b:'#1b1a22', h:'#474650', g:'#757481', w:'#fff8de'
+  };
   const squirrel = [
-    '                      ######',
-    '                    ##fffffo##',
-    '                   #ffooooooo#',
-    '                  #foooooaaaao#',
-    '      ##  ##     #foooaa#   #a#',
-    '     #ff##of#    #ooooa#     #',
-    '   ##foooooo#####foooa#',
-    '  #ffoooooooffffooooa#',
-    '  #oo##ooooooooffooaa#',
-    ' #cco#wooooooooooaaao##',
-    '##cccccooaaoooaaoofffff#',
-    ' #wwwwwwccaaaaaccc#####',
-    '  ##wwwwwwccccccc#',
-    ' ##fooo#wwwwwwww#',
-    ' #ooo## ###www##',
-    '  ###      ###'
+    '                      ++++++',
+    '                    ++hhhhhb++',
+    '                   +hhbbbbbbb#',
+    '                  +hbbbbb####b#',
+    '      ++  ++     +hbbb###   ###',
+    '     +hh++bh+    +bbbb##     #',
+    '   ++hbbbbbb+++++hbbb##',
+    '  +hhbbbbbbbhhhhbbbb##',
+    '  #bb##bbbbbbbhhbbb###',
+    ' +hgb#wbbbbbbbbb####b++',
+    '##ggghhbb##bbb##bbhhhhb#',
+    ' #gggggghh#####hhh#####',
+    '  ##hhgggghhhhhhh#',
+    ' ##hbbb#ggggghhh+',
+    ' #bbb## +++ggg++',
+    '  +++      +++'
   ];
   function glider(x, seconds) {
+    const edge = mode() ? '#d5d3f2' : fur['#'];
     const wave = reduced.matches ? 0 : Math.sin(seconds * 6);
     const y = scenery.ground - 13 - squirrel.length + Math.round(wave);
     for (let row = 0; row < squirrel.length; row++) {
@@ -83,7 +85,7 @@
         const pixel = squirrel[row][col];
         if (pixel === ' ') continue;
         const tail = col > 21 && row < 7 ? Math.round((col - 21) * wave / 5) : 0;
-        pen.fillStyle = colors[pixel];
+        pen.fillStyle = pixel === '+' ? edge : fur[pixel];
         pen.fillRect(x + col, y + row + tail, 1, 1);
       }
     }
